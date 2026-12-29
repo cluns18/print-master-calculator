@@ -57,7 +57,7 @@ export default function ColorSelect({ onNext, onPrevious, selectedSPGarment, sel
                 </div>
 
                 {/* Color swatch grid */}
-                <div style={{
+                <div className='swatch-grid' style={{
                     display: 'flex',
                     flexWrap: 'wrap',
                     justifyContent: 'center',

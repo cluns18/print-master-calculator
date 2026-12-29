@@ -33,6 +33,7 @@ import ColorCount from './pages/ColorCount';
 import DigitizingSelect from './pages/DigitizingSelect';
 import FinalQuote from './pages/FinalQuote';
 import ThankYou from './pages/ThankYou';
+import useReportHeight from './utils/useReportHeight';
 
 function App() {
   const [currentSlide, setCurrentSlide] = useState('intro');
@@ -56,6 +57,9 @@ function App() {
   const [digitizing, setDigitizing] = useState(null);
   const [finalQuote, setFinalQuote] = useState(null);
   const [hasError, setHasError] = useState(false);
+
+  // The store page sizes the iframe to each step's real height (house resize protocol).
+  useReportHeight(currentSlide);
 
   const handleNext = () => {
     let nextSlide = '';
@@ -181,7 +185,7 @@ function App() {
   }, [currentSlide]);
 
   return (
-    <div className={`slide-container ${hasError ? 'error-shake' : ''}`}>
+    <div className={`slide-container ${hasError ? 'error-shake' : ''}`} data-slide>
       <div className='slide-page'>
         {currentSlide === 'intro' && (
           <IntroSlide

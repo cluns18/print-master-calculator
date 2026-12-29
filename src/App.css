@@ -107,9 +107,11 @@ html, body { background: #0a0a0a; }
     font-weight: 600;
 }
 
+@media (hover: hover) {
 .btnColor:hover {
     background-color: #3b8ecc;
     border-color: #3b8ecc;
+}
 }
 
 .btnInactive {
@@ -136,13 +138,17 @@ html, body { background: #0a0a0a; }
     z-index: -1;
 }
 
+@media (hover: hover) {
 .btnInactive:hover::before {
     width: 100%;
 }
+}
 
+@media (hover: hover) {
 .btnInactive:hover {
     color: #f0ede4;
     border-color: #007ac3;
+}
 }
 
 /* ── Inputs ── */
@@ -346,7 +352,9 @@ html, body { background: #0a0a0a; }
   cursor: pointer;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
+@media (hover: hover) {
 .pick-card:hover { border-color: rgba(255, 255, 255, 0.35); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+}
 .pick-card.is-active { border-color: #e9ce32; box-shadow: 0 0 0 3px rgba(233, 206, 50, 0.22), 0 8px 24px rgba(0, 0, 0, 0.45); transform: scale(1.015); }
 .pick-badge {
   position: absolute;
@@ -402,7 +410,9 @@ html, body { background: #0a0a0a; }
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
 }
+@media (hover: hover) {
 .catalog-open:hover { background: #007ac3; border-color: #3b8ecc; }
+}
 .catalog-search {
   width: 100%;
   margin-bottom: 4px;
@@ -414,7 +424,9 @@ html, body { background: #0a0a0a; }
 }
 .catalog-pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0; font-size: 0.85rem; color: #f0ede4; }
 .catalog-pager button { min-height: 40px; padding: 8px 14px; border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 999px; background: transparent; color: #f0ede4; font-family: 'Poppins', sans-serif; font-weight: 600; cursor: pointer; }
+@media (hover: hover) {
 .catalog-pager button:hover:not(:disabled) { border-color: #007ac3; background: rgba(0, 122, 195, 0.2); }
+}
 .catalog-pager button:disabled { visibility: hidden; }
 @media (max-width: 767px) {
   .pick-grid { grid-template-columns: 1fr; gap: 16px; }
@@ -423,4 +435,22 @@ html, body { background: #0a0a0a; }
   .pick-card-img { height: 120px; }
   .pick-grid--catalog .pick-card-bullets { display: none; }
   .pick-grid--catalog .pick-card { padding: 16px 8px 10px; }
+}
+
+/* ── Framed in a store page (html.obg-framed, set in main.jsx) ──
+   The app is as tall as the step on it, at every width, and reports that height with the house resize
+   message (utils/useReportHeight.js, copied from tzers-calculator), so the page sizes the iframe and nothing
+   scrolls inside it: the garment picks and the color swatches used to scroll inside a 600 to 690px card.
+   Never tie a height in here to 100vh: inside an iframe that is the frame's own height and it echoes.
+   Opened on its own (not framed) the calculator keeps its full-screen card. */
+html.obg-framed, html.obg-framed body { overflow: hidden; }
+html.obg-framed .slide-container { min-height: 0; position: relative; }
+html.obg-framed .slide-page { height: auto !important; max-height: none !important; }
+html.obg-framed .slide-content { flex: none; overflow: visible; }
+html.obg-framed .swatch-grid { overflow: visible !important; flex: none !important; }
+/* The missed-choice line sits in the flow under the step, so the frame grows to show it. */
+html.obg-framed .error-message { position: static !important; padding-bottom: 8px; }
+/* Phones: the size boxes wrap to as many columns as fit, instead of four that run sideways past a 320px screen. */
+@media (max-width: 768px) {
+    .size-grid { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)) !important; }
 }
